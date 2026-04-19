@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para mi bebé</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Georgia;
+    text-align:center;
+    color:#6a004f;
+    background: linear-gradient(135deg, #ff9a9e, #fecfef, #fad0c4);
+    overflow-x:hidden;
+}
+
+/* CONTENEDOR */
+#box{
+    max-width:800px;
+    margin:100px auto;
+    padding:30px;
+    font-size:1.3em;
+    white-space:pre-line;
+
+    background: rgba(255, 192, 203, 0.25);
+    border-radius:20px;
+    backdrop-filter: blur(12px);
+}
+
+/* GIF */
+.img{
+    width:80%;
+    max-width:500px;
+    border-radius:15px;
+    margin:20px 0;
+}
+
+/* BOTONES */
+button{
+    margin-top:30px;
+    padding:15px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+#next{background:#ff4d88;color:white;}
+#yes{background:#00c853;color:white;}
+#no{background:#ff1744;color:white;}
+
+.final{
+    display:none;
+}
+
+/* 🔥 PREGUNTA GIGANTE */
+.pregunta{
+    font-size: 6vw;
+    text-align:center;
+    margin:50px 0;
+
+    background: linear-gradient(45deg, #ff1a75, #ff66a3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    text-shadow: 0 0 15px rgba(255, 0, 100, 0.4);
+}
+
+/* CORAZONES */
+.heart{
+    position:fixed;
+    bottom:-10px;
+    animation:subir 6s linear infinite;
+}
+
+@keyframes subir{
+    100%{transform:translateY(-120vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="box"></div>
+<button id="next" onclick="siguiente()" disabled>Siguiente 💖</button>
+
+<div class="final" id="final">
+    <h2>Carolina 💖</h2>
+
+    <h1 class="pregunta">¿Quieres ser mi tilina uwu?</h1>
+
+    <button id="yes" onclick="aceptar()">Chi</button>
+    <button id="no" onclick="rechazar()">Ño</button>
+</div>
+
+<script>
+
+let partes = [
+
+{
+texto:`Caro mi niña quiero hablarte de algo
+Amor, sé que llevamos poco tiempo en esto, poco tiempo conociéndonos… pero siento que no puedo esperar más.
+El simple hecho de no pensar en ti es algo que no pasa por mi cabeza. Sueño contigo, despierto pensando en ti y me duermo pensando en ti. Cada cosa que hago, la hago teniéndote en mente… y adoro eso.
+Adoro que hayas llegado a mi vida, porque desde que lo hiciste me convertiste en el hombre más feliz.
+Y siento que, desde un inicio, ambos sabíamos que una simple amistad no sería suficiente..`,
+img:"gif1.gif"
+},
+
+{
+texto:`Ya que estamos me gustaria mostrarte algunas ventajas y desventajas de estar conmigo
+  (esto fue comprobado cientificamente y es todo real)
+
+VENTAJAS:
+1. Seremos novios
+2. Serás mi novia
+3. Seré tu novio
+4. Te amaré con todo mi ser
+5. Me comprometeré a hacerte la chica más feliz del mundo
+6. Daré todo de mí para que esto funcione
+7. Seré paciente y esperaré cada momento contigo
+
+DESVENTAJAS:
+1. Explotará el mundo
+2. Se acabará el universo
+3. Perderás al mejor chico del mundo 😔
+4. Harás llorar a un chico muy guapo
+5. No pondrás tu camita del Minecraft junto a la mía
+6. No te haré regalos
+7. No estarás conmigo y lloraré 😢`,
+img:"gif2.gif"
+},
+
+{
+texto:`¿Por qué quiero estar contigo? 💕
+
+Hay muchas formas de responder esto… pero quiero hacerlo de la manera más sincera.
+Quiero estar contigo porque de verdad deseo formar parte de tu vida, pero no de cualquier forma… sino de manera real, oficial, siendo alguien importante para ti.
+Quiero ser en quien pienses en tus días, así como tú estás presente en los míos. Quiero que me permitas acompañarte en tu vida, en lo bueno y en lo difícil.
+Me gustaría ser tu apoyo, tu lugar seguro, la persona a la que puedas acudir cuando todo se sienta mal, pero también con quien compartir cada momento bonito.
+Porque no solo me gustas… me gusta la idea de coincidir contigo, de crecer juntos y de formar algo que valga la pena.
+Y sinceramente, me encantaría poder ser parte de tu hermosa vida.`,
+img:"gif3.gif"
+}
+
+];
+
+let paso=0;
+let escribiendo=false;
+
+function escribirTexto(data){
+    let box=document.getElementById("box");
+    let btn=document.getElementById("next");
+
+    box.textContent="";
+    btn.disabled=true;
+    escribiendo=true;
+
+    let i=0;
+
+    function escribir(){
+        if(i<data.texto.length){
+            box.textContent += data.texto[i];
+            i++;
+            setTimeout(escribir,20);
+        }else{
+            box.innerHTML += `<br><img src="${data.img}" class="img">`;
+            escribiendo=false;
+            btn.disabled=false;
+
+            if(paso===partes.length-1){
+                btn.innerText="Continuar 💖";
+            }
+        }
+    }
+
+    escribir();
+}
+
+function siguiente(){
+    if(escribiendo) return;
+
+    paso++;
+
+    if(paso<partes.length){
+        escribirTexto(partes[paso]);
+    }else{
+        document.getElementById("box").style.display="none";
+        document.getElementById("next").style.display="none";
+        document.getElementById("final").style.display="block";
+    }
+}
+
+let frases=["¿segurisimaaa? 🍆 💥 💔 ","piénsalobienamorteamo","voy a llorar amor","dale que si tonota"];
+let c=0;
+
+function rechazar(){
+    let b=document.getElementById("no");
+    c++;
+    b.innerText=frases[c%frases.length];
+    b.style.fontSize=(18-c*2)+"px";
+}
+
+function aceptar(){
+    document.body.innerHTML="<h1 style='margin-top:200px;'>Te amo mi bebita pechocha</h1>";
+}
+
+/* CORAZONES */
+setInterval(()=>{
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💖";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+},400);
+
+/* INICIO */
+escribirTexto(partes[0]);
+
+</script>
+
+</body>
+</html>
